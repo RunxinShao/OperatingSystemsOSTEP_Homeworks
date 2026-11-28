@@ -1,0 +1,150 @@
+ARG seed 1
+ARG numInodes 3
+ARG numData 8
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/n");
+
+inode bitmap  110
+inodes       [d a:0 r:3][d a:1 r:2][]
+data bitmap   11000000
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][][][][][][]
+
+creat("/w");
+File system out of inodes; rerun with more via command-line flag?
+ARG seed 2
+ARG numInodes 3
+ARG numData 8
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/c");
+
+inode bitmap  110
+inodes       [d a:0 r:3][d a:1 r:2][]
+data bitmap   11000000
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][][][][][][]
+
+creat("/c/h");
+File system out of inodes; rerun with more via command-line flag?
+ARG seed 3
+ARG numInodes 3
+ARG numData 8
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/z");
+
+inode bitmap  110
+inodes       [d a:0 r:2][f a:-1 r:1][]
+data bitmap   10000000
+data         [(.,0) (..,0) (z,1)][][][][][][][]
+
+unlink("/z");
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/s");
+
+inode bitmap  110
+inodes       [d a:0 r:2][f a:-1 r:1][]
+data bitmap   10000000
+data         [(.,0) (..,0) (s,1)][][][][][][][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  110
+inodes       [d a:0 r:2][f a:1 r:1][]
+data bitmap   11000000
+data         [(.,0) (..,0) (s,1)][p][][][][][][]
+
+unlink("/s");
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/x");
+
+inode bitmap  110
+inodes       [d a:0 r:2][f a:-1 r:1][]
+data bitmap   10000000
+data         [(.,0) (..,0) (x,1)][][][][][][][]
+
+mkdir("/v");
+File system out of inodes; rerun with more via command-line flag?
+ARG seed 4
+ARG numInodes 3
+ARG numData 8
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/f");
+
+inode bitmap  110
+inodes       [d a:0 r:3][d a:1 r:2][]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1)][(.,1) (..,0)][][][][][][]
+
+mkdir("/f/v");
+File system out of inodes; rerun with more via command-line flag?
+ARG seed 5
+ARG numInodes 3
+ARG numData 8
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  100
+inodes       [d a:0 r:2][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/t");
+
+inode bitmap  110
+inodes       [d a:0 r:3][d a:1 r:2][]
+data bitmap   11000000
+data         [(.,0) (..,0) (t,1)][(.,1) (..,0)][][][][][][]
+
+creat("/y");
+File system out of inodes; rerun with more via command-line flag?

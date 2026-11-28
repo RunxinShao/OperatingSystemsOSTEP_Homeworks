@@ -1,0 +1,32 @@
+### tmpfs (tmpfs)
+mkdir dir                  -> 2
++ 2 files                  -> 2
++ subdir sub1              -> 3
++ subdirs sub2 sub3        -> 5
+  (sub1 itself has          2)
+rmdir sub3                 -> 4
+rm the 2 files             -> 4
+### the repo's filesystem (btrfs)
+mkdir dir                  -> 1
++ 2 files                  -> 1
++ subdir sub1              -> 1
++ subdirs sub2 sub3        -> 1
+  (sub1 itself has          1)
+rmdir sub3                 -> 1
+rm the 2 files             -> 1
+### ext4 (loop-mounted image)
+mkdir dir                  -> 2
++ 2 files                  -> 2
++ subdir sub1              -> 3
++ subdirs sub2 sub3        -> 5
+  (sub1 itself has          2)
+rmdir sub3                 -> 4
+rm the 2 files             -> 4
+### APFS (macOS host, Darwin 25.4.0)
+mkdir dir                  -> 2
++ 2 files                  -> 4
++ subdir sub1              -> 5
++ subdirs sub2 sub3        -> 7
+  (sub1 itself has          2)
+rmdir sub3                 -> 6
+rm the 2 files             -> 4

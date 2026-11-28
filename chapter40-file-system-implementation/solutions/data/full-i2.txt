@@ -1,0 +1,2116 @@
+##### -i 2 -s 1
+
+Initial state
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/n");
+
+inode bitmap  11
+inodes       [d a:0 r:3][d a:1 r:2]
+data bitmap   11000000
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** STUCK: no operation can succeed ***
+##### -i 2 -s 2
+
+Initial state
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/c");
+
+inode bitmap  11
+inodes       [d a:0 r:3][d a:1 r:2]
+data bitmap   11000000
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** STUCK: no operation can succeed ***
+##### -i 2 -s 3
+
+Initial state
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/z");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:1]
+data bitmap   10000000
+data         [(.,0) (..,0) (z,1)][][][][][][][]
+
+unlink("/z");
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/s");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:1]
+data bitmap   10000000
+data         [(.,0) (..,0) (s,1)][][][][][][][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:1]
+data bitmap   11000000
+data         [(.,0) (..,0) (s,1)][p][][][][][][]
+
+unlink("/s");
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/x");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:1]
+data bitmap   10000000
+data         [(.,0) (..,0) (x,1)][][][][][][][]
+
+*** createFile failed: no inodes left ***
+unlink("/x");
+
+inode bitmap  10
+inodes       [d a:0 r:2][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+creat("/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:1]
+data bitmap   10000000
+data         [(.,0) (..,0) (f,1)][][][][][][][]
+
+*** createFile failed: no inodes left ***
+link("/f", "/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:2]
+data bitmap   10000000
+data         [(.,0) (..,0) (f,1) (j,1)][][][][][][][]
+
+link("/j", "/s");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:-1 r:3]
+data bitmap   10000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1)][][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+fd=open("/f", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/f", "/h");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1)][w][][][][][][]
+
+link("/j", "/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1)][w][][][][][][]
+
+link("/e", "/b");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1) (b,1)][w][][][][][][]
+
+unlink("/b");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+link("/h", "/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1) (p,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/s", "/a");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1) (p,1) (a,1)][w][][][][][][]
+
+link("/e", "/q");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:8]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (s,1) (h,1) (e,1) (p,1) (a,1) (q,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+unlink("/s");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (h,1) (e,1) (p,1) (a,1) (q,1)][w][][][][][][]
+
+unlink("/h");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (e,1) (p,1) (a,1) (q,1)][w][][][][][][]
+
+link("/a", "/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (j,1) (e,1) (p,1) (a,1) (q,1) (k,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (a,1) (q,1) (k,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+link("/p", "/h");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (a,1) (q,1) (k,1) (h,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+unlink("/q");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (a,1) (k,1) (h,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+link("/h", "/v");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (a,1) (k,1) (h,1) (v,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+link("/f", "/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:8]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (a,1) (k,1) (h,1) (v,1) (j,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/a");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (p,1) (k,1) (h,1) (v,1) (j,1)][w][][][][][][]
+
+unlink("/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (k,1) (h,1) (v,1) (j,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/k", "/g");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (k,1) (h,1) (v,1) (j,1) (g,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/v", "/y");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:8]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (k,1) (h,1) (v,1) (j,1) (g,1) (y,1)][w][][][][][][]
+
+unlink("/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (h,1) (v,1) (j,1) (g,1) (y,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+link("/g", "/n");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:8]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (h,1) (v,1) (j,1) (g,1) (y,1) (n,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+unlink("/h");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (e,1) (v,1) (j,1) (g,1) (y,1) (n,1)][w][][][][][][]
+
+*** createLink failed: not a unique name ***
+unlink("/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (e,1) (v,1) (j,1) (g,1) (y,1) (n,1)][w][][][][][][]
+
+link("/e", "/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (e,1) (v,1) (j,1) (g,1) (y,1) (n,1) (k,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+unlink("/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (e,1) (v,1) (g,1) (y,1) (n,1) (k,1)][w][][][][][][]
+
+unlink("/n");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (e,1) (v,1) (g,1) (y,1) (k,1)][w][][][][][][]
+
+unlink("/y");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (e,1) (v,1) (g,1) (k,1)][w][][][][][][]
+
+unlink("/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (g,1) (k,1)][w][][][][][][]
+
+link("/g", "/b");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (g,1) (k,1) (b,1)][w][][][][][][]
+
+unlink("/b");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (g,1) (k,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+link("/v", "/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (g,1) (k,1) (p,1)][w][][][][][][]
+
+link("/p", "/d");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (g,1) (k,1) (p,1) (d,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createLink failed: not a unique name ***
+unlink("/g");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (v,1) (k,1) (p,1) (d,1)][w][][][][][][]
+
+unlink("/v");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1)][w][][][][][][]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+link("/p", "/n");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/d", "/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (f,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+link("/f", "/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (f,1) (w,1)][w][][][][][][]
+
+link("/w", "/t");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (f,1) (w,1) (t,1)][w][][][][][][]
+
+unlink("/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (f,1) (t,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+unlink("/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (t,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+link("/d", "/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (p,1) (d,1) (n,1) (t,1) (j,1)][w][][][][][][]
+
+unlink("/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (n,1) (t,1) (j,1)][w][][][][][][]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+link("/t", "/g");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (n,1) (t,1) (j,1) (g,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+unlink("/n");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (t,1) (j,1) (g,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+link("/g", "/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (t,1) (j,1) (g,1) (e,1)][w][][][][][][]
+
+link("/k", "/y");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (t,1) (j,1) (g,1) (e,1) (y,1)][w][][][][][][]
+
+unlink("/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (t,1) (j,1) (g,1) (y,1)][w][][][][][][]
+
+link("/t", "/r");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (d,1) (t,1) (j,1) (g,1) (y,1) (r,1)][w][][][][][][]
+
+unlink("/d");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (t,1) (j,1) (g,1) (y,1) (r,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createLink failed: not a unique name ***
+unlink("/r");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (t,1) (j,1) (g,1) (y,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/t", "/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (t,1) (j,1) (g,1) (y,1) (e,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/t", "/s");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (t,1) (j,1) (g,1) (y,1) (e,1) (s,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+unlink("/g");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (t,1) (j,1) (y,1) (e,1) (s,1)][w][][][][][][]
+
+unlink("/t");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (e,1) (s,1)][w][][][][][][]
+
+link("/e", "/o");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (e,1) (s,1) (o,1)][w][][][][][][]
+
+unlink("/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (s,1) (o,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+unlink("/o");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (s,1)][w][][][][][][]
+
+link("/y", "/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (s,1) (w,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+unlink("/s");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (w,1)][w][][][][][][]
+
+link("/j", "/r");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (w,1) (r,1)][w][][][][][][]
+
+unlink("/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (k,1) (j,1) (y,1) (r,1)][w][][][][][][]
+
+unlink("/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (j,1) (y,1) (r,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+link("/j", "/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (j,1) (y,1) (r,1) (f,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:3]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (f,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+link("/y", "/c");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (f,1) (c,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+link("/y", "/q");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (f,1) (c,1) (q,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/c");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (f,1) (q,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/f", "/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (f,1) (q,1) (e,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+unlink("/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (q,1) (e,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+link("/r", "/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (q,1) (e,1) (k,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (q,1) (k,1)][w][][][][][][]
+
+link("/k", "/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (q,1) (k,1) (f,1)][w][][][][][][]
+
+link("/q", "/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (r,1) (q,1) (k,1) (f,1) (w,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+unlink("/r");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (k,1) (f,1) (w,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+unlink("/f");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (k,1) (w,1)][w][][][][][][]
+
+link("/w", "/j");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (k,1) (w,1) (j,1)][w][][][][][][]
+
+unlink("/k");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (w,1) (j,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+link("/q", "/o");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (w,1) (j,1) (o,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+link("/j", "/a");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (w,1) (j,1) (o,1) (a,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+link("/q", "/b");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (w,1) (j,1) (o,1) (a,1) (b,1)][w][][][][][][]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+unlink("/w");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (q,1) (j,1) (o,1) (a,1) (b,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/q");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (a,1) (b,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+unlink("/a");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1)][w][][][][][][]
+
+link("/y", "/v");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1) (v,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+link("/j", "/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1) (v,1) (p,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/v", "/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:7]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1) (v,1) (p,1) (e,1)][w][][][][][][]
+
+*** createFile failed: not a unique name ***
+unlink("/p");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:6]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1) (v,1) (e,1)][w][][][][][][]
+
+unlink("/e");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:5]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1) (v,1)][w][][][][][][]
+
+*** writeFile failed: file is full ***
+unlink("/v");
+
+inode bitmap  11
+inodes       [d a:0 r:2][f a:1 r:4]
+data bitmap   11000000
+data         [(.,0) (..,0) (y,1) (j,1) (o,1) (b,1)][w][][][][][][]
+
+
+Summary of files, directories::
+
+  Files:       ['/y', '/j', '/o', '/b']
+  Directories: ['/']
+

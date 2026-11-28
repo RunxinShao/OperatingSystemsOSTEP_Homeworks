@@ -1,0 +1,46 @@
+##### -d 2   (100 seeds x -n 100)
+   5272 FAIL writeFile: no data blocks left
+   1888 FAIL createFile: no inodes left
+   1718 FAIL createFile: not a unique name
+   1174 FAIL createLink: not a unique name
+    834 FAIL writeFile: file is full
+    692 FAIL createFile: no data blocks left
+   4374 ok   unlink
+   3077 ok   link
+   2321 ok   creat
+    161 ok   write
+     67 ok   mkdir
+##### -d 3   (100 seeds x -n 100)
+   4283 FAIL writeFile: no data blocks left
+   2475 FAIL createFile: no inodes left
+   1538 FAIL writeFile: file is full
+   1346 FAIL createFile: not a unique name
+    848 FAIL createLink: not a unique name
+    541 FAIL createFile: no data blocks left
+   4283 ok   unlink
+   3271 ok   link
+   2042 ok   creat
+    275 ok   write
+    129 ok   mkdir
+##### -i 2   (100 seeds x -n 100)
+     87 *** STUCK: no operation can succeed ***
+  52993 FAIL createFile: no inodes left
+   1779 FAIL writeFile: file is full
+   1392 FAIL createFile: not a unique name
+    192 FAIL createLink: not a unique name
+   1314 ok   unlink
+   1082 ok   link
+    294 ok   creat
+    189 ok   write
+     87 ok   mkdir
+##### -i 3   (100 seeds x -n 100)
+     71 *** STUCK: no operation can succeed ***
+  44617 FAIL createFile: no inodes left
+   3275 FAIL writeFile: file is full
+   1665 FAIL createFile: not a unique name
+    296 FAIL createLink: not a unique name
+   2475 ok   unlink
+   2049 ok   link
+    562 ok   creat
+    358 ok   write
+    165 ok   mkdir

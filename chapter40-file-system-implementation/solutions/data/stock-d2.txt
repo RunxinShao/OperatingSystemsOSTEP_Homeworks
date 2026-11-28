@@ -1,0 +1,101 @@
+ARG seed 1
+ARG numInodes 8
+ARG numData 2
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+mkdir("/n");
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 2
+ARG numInodes 8
+ARG numData 2
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+mkdir("/c");
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 3
+ARG numInodes 8
+ARG numData 2
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+creat("/z");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0) (z,1)][]
+
+unlink("/z");
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+creat("/s");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0) (s,1)][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 4
+ARG numInodes 8
+ARG numData 2
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+mkdir("/f");
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 5
+ARG numInodes 8
+ARG numData 2
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10
+data         [(.,0) (..,0)][]
+
+mkdir("/t");
+File system out of data blocks; rerun with more via command-line flag?

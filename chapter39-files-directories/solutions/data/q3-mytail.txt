@@ -1,0 +1,16 @@
+$ seq 1 100000 > nums; ./mytail -5 nums
+99996
+99997
+99998
+99999
+100000
+
+$ printf "a\nb\nc" > nonl; ./mytail -2 nonl     (no final newline)
+b
+c
+
+$ MYTAIL_STATS=1 ./mytail -N huge     (huge = seq 1 13000000, 105888897 bytes)
+-1:     mytail: file size 105888897 bytes, 3 read() calls, 4105 bytes read
+-10:    mytail: file size 105888897 bytes, 3 read() calls, 4186 bytes read
+-1000:  mytail: file size 105888897 bytes, 7 read() calls, 21288 bytes read
+-100000: mytail: file size 105888897 bytes, 441 read() calls, 1801120 bytes read

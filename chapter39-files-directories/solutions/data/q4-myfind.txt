@@ -1,0 +1,37 @@
+$ ./myfind               (in the test tree; readdir order)
+.
+./fifo
+./.hidden
+./README
+./empty
+./docs
+./docs/readme-link
+./docs/notes.txt
+./docs/blob.bin
+./src
+./src/main.c
+./src/lib
+./src/lib/up
+./src/lib/f.h
+./src/lib/f.c
+
+$ ./myfind . -name '*.c'
+./src/main.c
+./src/lib/f.c
+
+$ ./myfind . -type d -maxdepth 1
+.
+./empty
+./docs
+./src
+
+$ ./myfind . -type l
+./docs/readme-link
+./src/lib/up
+
+$ ./myfind . -size +100c
+.
+./docs/blob.bin
+
+$ ./myfind /usr/include -name "*.h" -count
+1955

@@ -1,0 +1,56 @@
+ARG seed 18
+ARG numInodes 8
+ARG numData 8
+ARG numRequests 6
+ARG reverse False
+ARG printFinal False
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/f");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1)][(.,1) (..,0)][][][][][][]
+
+creat("/s");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (f,1) (s,2)][(.,1) (..,0)][][][][][][]
+
+mkdir("/h");
+
+inode bitmap  11110000
+inodes       [d a:0 r:4][d a:1 r:2][f a:-1 r:1][d a:2 r:2][][][][]
+data bitmap   11100000
+data         [(.,0) (..,0) (f,1) (s,2) (h,3)][(.,1) (..,0)][(.,3) (..,0)][][][][][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11110000
+inodes       [d a:0 r:4][d a:1 r:2][f a:3 r:1][d a:2 r:2][][][][]
+data bitmap   11110000
+data         [(.,0) (..,0) (f,1) (s,2) (h,3)][(.,1) (..,0)][(.,3) (..,0)][f][][][][]
+
+creat("/f/o");
+
+inode bitmap  11111000
+inodes       [d a:0 r:4][d a:1 r:2][f a:3 r:1][d a:2 r:2][f a:-1 r:1][][][]
+data bitmap   11110000
+data         [(.,0) (..,0) (f,1) (s,2) (h,3)][(.,1) (..,0) (o,4)][(.,3) (..,0)][f][][][][]
+
+creat("/c");
+
+inode bitmap  11111100
+inodes       [d a:0 r:4][d a:1 r:2][f a:3 r:1][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][][]
+data bitmap   11110000
+data         [(.,0) (..,0) (f,1) (s,2) (h,3) (c,5)][(.,1) (..,0) (o,4)][(.,3) (..,0)][f][][][][]
+

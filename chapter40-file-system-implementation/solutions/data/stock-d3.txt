@@ -1,0 +1,262 @@
+ARG seed 1
+ARG numInodes 8
+ARG numData 3
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/n");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][]
+
+creat("/w");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1) (w,2)][(.,1) (..,0)][]
+
+unlink("/w");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][]
+
+creat("/n/x");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0) (x,2)][]
+
+fd=open("/n/x", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 2
+ARG numInodes 8
+ARG numData 3
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/c");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][]
+
+creat("/c/h");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (h,2)][]
+
+link("/c/h", "/c/p");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (h,2) (p,2)][]
+
+unlink("/c/h");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (p,2)][]
+
+unlink("/c/p");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][]
+
+creat("/c/f");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2)][]
+
+fd=open("/c/f", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 3
+ARG numInodes 8
+ARG numData 3
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/z");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (z,1)][][]
+
+unlink("/z");
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/s");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (s,1)][][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:1 r:1][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (s,1)][p][]
+
+unlink("/s");
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/x");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (x,1)][][]
+
+mkdir("/v");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (x,1) (v,2)][(.,2) (..,0)][]
+
+unlink("/x");
+
+inode bitmap  10100000
+inodes       [d a:0 r:3][][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2)][(.,2) (..,0)][]
+
+creat("/f");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1)][(.,2) (..,0)][]
+
+creat("/v/h");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:1][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1)][(.,2) (..,0) (h,3)][]
+
+link("/v/h", "/j");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:2][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3)][]
+
+link("/j", "/v/s");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:3][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3)][]
+
+mkdir("/v/d");
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 4
+ARG numInodes 8
+ARG numData 3
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/f");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (f,1)][(.,1) (..,0)][]
+
+mkdir("/f/v");
+File system out of data blocks; rerun with more via command-line flag?
+ARG seed 5
+ARG numInodes 8
+ARG numData 3
+ARG numRequests 100
+ARG reverse True
+ARG printFinal True
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/t");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (t,1)][(.,1) (..,0)][]
+
+creat("/y");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (t,1) (y,2)][(.,1) (..,0)][]
+
+link("/y", "/t/c");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (t,1) (y,2)][(.,1) (..,0) (c,2)][]
+
+fd=open("/t/c", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+File system out of data blocks; rerun with more via command-line flag?

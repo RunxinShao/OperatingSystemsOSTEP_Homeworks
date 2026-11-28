@@ -1,0 +1,2530 @@
+##### -d 3 -s 1
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/n");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][]
+
+creat("/w");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1) (w,2)][(.,1) (..,0)][]
+
+unlink("/w");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0)][]
+
+creat("/n/x");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0) (x,2)][]
+
+fd=open("/n/x", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1)][(.,1) (..,0) (x,2)][o]
+
+creat("/m");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3)][(.,1) (..,0) (x,2)][o]
+
+*** writeFile failed: file is full ***
+unlink("/n/x");
+
+inode bitmap  11010000
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (n,1) (m,3)][(.,1) (..,0)][]
+
+fd=open("/m", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11010000
+inodes       [d a:0 r:3][d a:1 r:2][][f a:2 r:1][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3)][(.,1) (..,0)][l]
+
+*** writeFile failed: file is full ***
+link("/m", "/n/e");
+
+inode bitmap  11010000
+inodes       [d a:0 r:3][d a:1 r:2][][f a:2 r:2][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3)][(.,1) (..,0) (e,3)][l]
+
+creat("/t");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:2 r:2][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2)][(.,1) (..,0) (e,3)][l]
+
+*** createFile failed: no data blocks left ***
+link("/t", "/q");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:2 r:2][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2)][(.,1) (..,0) (e,3)][l]
+
+creat("/n/a");
+
+inode bitmap  11111000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:2 r:2][f a:-1 r:1][][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2)][(.,1) (..,0) (e,3) (a,4)][l]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: file is full ***
+creat("/e");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:2 r:2][f a:-1 r:1][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5)][(.,1) (..,0) (e,3) (a,4)][l]
+
+link("/q", "/n/u");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:1][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5)][(.,1) (..,0) (e,3) (a,4) (u,2)][l]
+
+creat("/n/y");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5)][(.,1) (..,0) (e,3) (a,4) (u,2) (y,6)][l]
+
+link("/n/a", "/g");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4)][(.,1) (..,0) (e,3) (a,4) (u,2) (y,6)][l]
+
+creat("/n/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4)][(.,1) (..,0) (e,3) (a,4) (u,2) (y,6) (v,7)][l]
+
+*** createFile failed: no inodes left ***
+link("/g", "/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4) (b,4)][(.,1) (..,0) (e,3) (a,4) (u,2) (y,6) (v,7)][l]
+
+link("/e", "/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:3][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (a,4) (u,2) (y,6) (v,7)][l]
+
+unlink("/n/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:2][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (y,6) (v,7)][l]
+
+link("/n/u", "/n/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:2][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (m,3) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (y,6) (v,7) (q,2)][l]
+
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+unlink("/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (y,6) (v,7) (q,2)][l]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/n/y");
+
+inode bitmap  11111101
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2)][l]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: file is full ***
+creat("/n/s");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+link("/o", "/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (z,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+link("/n/u", "/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (z,5) (r,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+unlink("/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (r,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+unlink("/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/n/s", "/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (w,6)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+unlink("/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/q", "/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (z,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6)][l]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: file is full ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/e", "/n/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (t,2) (q,2) (e,5) (g,4) (b,4) (o,5) (z,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6) (m,5)][l]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/t");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (q,2) (e,5) (g,4) (b,4) (o,5) (z,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6) (m,5)][l]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+unlink("/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6) (m,5)][l]
+
+link("/n/m", "/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:2][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (e,3) (u,2) (v,7) (q,2) (s,6) (m,5)][l]
+
+*** writeFile failed: no data blocks left ***
+unlink("/n/e");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:3][][f a:-1 r:2][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1]
+data bitmap   110
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5)][]
+
+mkdir("/n/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:2][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3)][(.,3) (..,1)]
+
+*** writeFile failed: no data blocks left ***
+link("/g", "/n/c/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:3][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3)][(.,3) (..,1) (r,4)]
+
+link("/e", "/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:3][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5) (f,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3)][(.,3) (..,1) (r,4)]
+
+*** writeFile failed: no data blocks left ***
+link("/o", "/n/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (b,4) (o,5) (z,2) (a,5) (f,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5)][(.,3) (..,1) (r,4)]
+
+unlink("/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:2][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (z,2) (a,5) (f,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5)][(.,3) (..,1) (r,4)]
+
+unlink("/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:2][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5)][(.,3) (..,1) (r,4)]
+
+*** createFile failed: no inodes left ***
+link("/e", "/n/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:2][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (z,2) (a,5)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (r,4)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/g", "/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (z,2) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (r,4)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (q,2) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (r,4)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/n/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (r,4)]
+
+*** createLink failed: not a unique name ***
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/n/c/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:2][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1)]
+
+*** createFile failed: no inodes left ***
+link("/m", "/n/c/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4)]
+
+*** createLink failed: not a unique name ***
+link("/n/y", "/n/c/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:7][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/n/c/b", "/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5)]
+
+*** writeFile failed: no data blocks left ***
+link("/n/c/b", "/n/c/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5)][(.,1) (..,0) (u,2) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5) (m,5)]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/n/u");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:3][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5) (m,5)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+creat("/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5) (m,5)]
+
+*** writeFile failed: no data blocks left ***
+link("/p", "/n/c/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:3][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5)][(.,3) (..,1) (x,4) (b,5) (m,5) (v,2)]
+
+link("/x", "/n/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:3][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5) (w,5)][(.,3) (..,1) (x,4) (b,5) (m,5) (v,2)]
+
+link("/g", "/n/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:4][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5) (w,5) (g,4)][(.,3) (..,1) (x,4) (b,5) (m,5) (v,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/m", "/n/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5) (w,5) (g,4) (h,4)][(.,3) (..,1) (x,4) (b,5) (m,5) (v,2)]
+
+unlink("/n/c/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:4][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (y,5) (f,5) (w,5) (g,4) (h,4)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/n/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:4][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (o,5) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (f,5) (w,5) (g,4) (h,4)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+*** createFile failed: no inodes left ***
+unlink("/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:4][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (f,5) (w,5) (g,4) (h,4)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/n/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:4][f a:-1 r:7][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5) (p,2)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (f,5) (g,4) (h,4)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+unlink("/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:7][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (f,5) (g,4) (h,4)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+*** createFile failed: no inodes left ***
+link("/a", "/n/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (f,5) (g,4) (h,4) (a,5)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+unlink("/n/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:7][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/x", "/n/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (v,2)]
+
+link("/n/h", "/n/c/u");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/n/c/b", "/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (e,5) (g,4) (a,5) (m,4) (x,5) (v,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+unlink("/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (a,5) (m,4) (x,5) (v,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** createLink failed: not a unique name ***
+link("/v", "/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (a,5) (m,4) (x,5) (v,5) (o,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/n/a", "/n/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (a,5) (m,4) (x,5) (v,5) (o,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+link("/v", "/u");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:11][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (a,5) (m,4) (x,5) (v,5) (o,5) (u,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+unlink("/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (v,5) (o,5) (u,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+link("/n/k", "/d");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:11][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (v,5) (o,5) (u,5) (d,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+unlink("/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (u,5) (d,5)][(.,1) (..,0) (v,7) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/n/v");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (u,5) (d,5)][(.,1) (..,0) (s,6) (m,5) (c,3) (g,4) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+unlink("/n/g");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (u,5) (d,5)][(.,1) (..,0) (s,6) (m,5) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4)]
+
+*** writeFile failed: no data blocks left ***
+link("/g", "/n/c/f");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (u,5) (d,5)][(.,1) (..,0) (s,6) (m,5) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4) (f,4)]
+
+*** createFile failed: no data blocks left ***
+unlink("/u");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5)][(.,1) (..,0) (s,6) (m,5) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (v,2) (u,4) (f,4)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/n/c/v");
+
+inode bitmap  11011110
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5)][(.,1) (..,0) (s,6) (m,5) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4)]
+
+unlink("/n/m");
+
+inode bitmap  11011110
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:5][f a:-1 r:8][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4)]
+
+*** writeFile failed: no data blocks left ***
+link("/x", "/t");
+
+inode bitmap  11011110
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4)]
+
+link("/g", "/n/c/z");
+
+inode bitmap  11011110
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:6][f a:-1 r:9][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (z,4)]
+
+*** createFile failed: no data blocks left ***
+link("/t", "/n/c/k");
+
+inode bitmap  11011110
+inodes       [d a:0 r:3][d a:1 r:3][][d a:2 r:2][f a:-1 r:6][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (z,4) (k,5)]
+
+creat("/n/c/a");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:6][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (m,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (z,4) (k,5) (a,2)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/m");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (z,4) (k,5) (a,2)]
+
+unlink("/n/c/z");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:10][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (x,5) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+creat("/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:10][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (x,5) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (o,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/n/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (x,5) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/n/h", "/n/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:9][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (x,5) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (b,4)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+unlink("/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:8][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (a,5) (k,5) (b,4)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/n/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:7][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (k,5) (b,4)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (k,5) (a,2)]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/n/c/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:5][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (k,5) (b,4)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (a,2)]
+
+*** createFile failed: no inodes left ***
+unlink("/n/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:4][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (k,5)][(.,3) (..,1) (b,5) (m,5) (u,4) (f,4) (a,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+unlink("/n/c/u");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (k,5)][(.,3) (..,1) (b,5) (m,5) (f,4) (a,2)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/n/c/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:3][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (h,4) (k,5)][(.,3) (..,1) (b,5) (f,4) (a,2)]
+
+unlink("/n/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:2][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (w,7)][(.,1) (..,0) (s,6) (c,3) (k,5)][(.,3) (..,1) (b,5) (f,4) (a,2)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/w");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:1][d a:2 r:2][f a:-1 r:2][f a:-1 r:5][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (k,5)][(.,3) (..,1) (b,5) (f,4) (a,2)]
+
+link("/n/c/a", "/n/n");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:2][f a:-1 r:5][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (k,5) (n,2)][(.,3) (..,1) (b,5) (f,4) (a,2)]
+
+*** createLink failed: not a unique name ***
+link("/o", "/n/c/e");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:2][f a:-1 r:6][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5)][(.,1) (..,0) (s,6) (c,3) (k,5) (n,2)][(.,3) (..,1) (b,5) (f,4) (a,2) (e,5)]
+
+creat("/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:3][f a:-1 r:2][d a:2 r:2][f a:-1 r:2][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (n,1) (g,4) (o,5) (d,5) (t,5) (p,7)][(.,1) (..,0) (s,6) (c,3) (k,5) (n,2)][(.,3) (..,1) (b,5) (f,4) (a,2) (e,5)]
+
+
+Summary of files, directories::
+
+  Files:       ['/g', '/n/s', '/n/c/b', '/n/k', '/o', '/d', '/n/c/f', '/t', '/n/c/a', '/n/n', '/n/c/e', '/p']
+  Directories: ['/', '/n', '/n/c']
+
+##### -d 3 -s 2
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+mkdir("/c");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][]
+
+creat("/c/h");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (h,2)][]
+
+link("/c/h", "/c/p");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (h,2) (p,2)][]
+
+unlink("/c/h");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (p,2)][]
+
+*** createFile failed: not a unique name ***
+unlink("/c/p");
+
+inode bitmap  11000000
+inodes       [d a:0 r:3][d a:1 r:2][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0)][]
+
+creat("/c/f");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2)][]
+
+fd=open("/c/f", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2)][d]
+
+link("/c/f", "/c/s");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2) (s,2)][d]
+
+*** createFile failed: no data blocks left ***
+*** createFile failed: no data blocks left ***
+creat("/c/t");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2) (s,2) (t,3)][d]
+
+unlink("/c/s");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2) (t,3)][d]
+
+unlink("/c/t");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2)][d]
+
+link("/c/f", "/c/j");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2) (j,2)][d]
+
+creat("/c/y");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (f,2) (j,2) (y,3)][d]
+
+creat("/h");
+
+inode bitmap  11111000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][f a:-1 r:1][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4)][(.,1) (..,0) (f,2) (j,2) (y,3)][d]
+
+link("/c/j", "/x");
+
+inode bitmap  11111000
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:1][][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (j,2) (y,3)][d]
+
+creat("/c/s");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (j,2) (y,3) (s,5)][d]
+
+link("/h", "/c/r");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (j,2) (y,3) (s,5) (r,4)][d]
+
+unlink("/c/j");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (y,3) (s,5) (r,4)][d]
+
+link("/c/f", "/c/q");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (y,3) (s,5) (r,4) (q,2)][d]
+
+creat("/c/e");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (y,3) (s,5) (r,4) (q,2) (e,6)][d]
+
+creat("/c/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (y,3) (s,5) (r,4) (q,2) (e,6) (g,7)][d]
+
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+unlink("/c/y");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2)][(.,1) (..,0) (f,2) (s,5) (r,4) (q,2) (e,6) (g,7)][d]
+
+link("/c/f", "/y");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:4][][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2) (y,2)][(.,1) (..,0) (f,2) (s,5) (r,4) (q,2) (e,6) (g,7)][d]
+
+creat("/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:4][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2) (y,2) (v,3)][(.,1) (..,0) (f,2) (s,5) (r,4) (q,2) (e,6) (g,7)][d]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2) (y,2) (v,3)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7)][d]
+
+*** createFile failed: no inodes left ***
+link("/c/r", "/c/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:3][f a:-1 r:1][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (x,2) (y,2) (v,3)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4)][d]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (v,3)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4)][d]
+
+unlink("/v");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4)][d]
+
+*** writeFile failed: no data blocks left ***
+link("/c/r", "/z");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4)][d]
+
+link("/c/g", "/a");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4)][d]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/a", "/c/y");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4) (y,7)][d]
+
+*** writeFile failed: no data blocks left ***
+link("/c/c", "/c/v");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (c,4) (y,7) (v,4)][d]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: file is full ***
+unlink("/c/c");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4)][d]
+
+*** writeFile failed: no data blocks left ***
+creat("/c/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:2][f a:-1 r:1][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (y,2) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4) (p,3)][d]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (h,4) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4) (p,3)][d]
+
+*** createFile failed: not a unique name ***
+unlink("/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4) (p,3)][d]
+
+link("/c/v", "/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4) (p,3)][d]
+
+link("/c/g", "/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:2 r:1][f a:-1 r:1][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7)][(.,1) (..,0) (s,5) (r,4) (q,2) (e,6) (g,7) (y,7) (v,4) (p,3)][d]
+
+unlink("/c/q");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:4][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   110
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7)][(.,1) (..,0) (s,5) (r,4) (e,6) (g,7) (y,7) (v,4) (p,3)][]
+
+link("/z", "/g");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   110
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4)][(.,1) (..,0) (s,5) (r,4) (e,6) (g,7) (y,7) (v,4) (p,3)][]
+
+*** createFile failed: not a unique name ***
+link("/h", "/n");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:6][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   110
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (r,4) (e,6) (g,7) (y,7) (v,4) (p,3)][]
+
+unlink("/c/r");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   110
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (y,7) (v,4) (p,3)][]
+
+fd=open("/c/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (y,7) (v,4) (p,3)][w]
+
+*** createLink failed: not a unique name ***
+link("/c/y", "/c/t");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (y,7) (v,4) (p,3) (t,7)][w]
+
+unlink("/c/y");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (v,4) (p,3) (t,7)][w]
+
+creat("/c/n");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (v,4) (p,3) (t,7) (n,2)][w]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/c/n");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:1][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (v,4) (p,3) (t,7)][w]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+link("/c/p", "/c/m");
+
+inode bitmap  11011111
+inodes       [d a:0 r:3][d a:1 r:2][][f a:-1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (v,4) (p,3) (t,7) (m,3)][w]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+creat("/c/u");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (v,4) (p,3) (t,7) (m,3) (u,2)][w]
+
+*** createLink failed: not a unique name ***
+*** createLink failed: not a unique name ***
+unlink("/c/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (g,4) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2)][w]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2)][w]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/c/e", "/c/x");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (n,4)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2) (x,6)][w]
+
+*** createFile failed: no inodes left ***
+link("/c/e", "/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:3][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (n,4) (v,6)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2) (x,6)][w]
+
+link("/m", "/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3][f a:2 r:1][f a:-1 r:3][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (z,4) (a,7) (h,4) (m,7) (n,4) (v,6) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2) (x,6)][w]
+
+unlink("/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:2][f a:2 r:1][f a:-1 r:3][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (h,4) (m,7) (n,4) (v,6) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (m,3) (u,2) (x,6)][w]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/c/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][f a:-1 r:3][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (h,4) (m,7) (n,4) (v,6) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (u,2) (x,6)][w]
+
+*** createFile failed: no inodes left ***
+unlink("/m");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][f a:-1 r:3][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (h,4) (n,4) (v,6) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (u,2) (x,6)][w]
+
+*** writeFile failed: file is full ***
+*** createFile failed: no inodes left ***
+unlink("/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (h,4) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (t,7) (u,2) (x,6)][w]
+
+unlink("/c/t");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (h,4) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (u,2) (x,6)][w]
+
+unlink("/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (u,2) (x,6)][w]
+
+*** createFile failed: no inodes left ***
+link("/a", "/c/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (u,2) (x,6) (r,7)][w]
+
+*** createFile failed: no inodes left ***
+link("/c/u", "/c/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (g,7) (p,3) (u,2) (x,6) (r,7) (v,2)][w]
+
+unlink("/c/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (a,7) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (p,3) (u,2) (x,6) (r,7) (v,2)][w]
+
+unlink("/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (p,3) (u,2) (x,6) (r,7) (v,2)][w]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/c/p");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (r,7) (v,2)][w]
+
+*** createFile failed: no data blocks left ***
+creat("/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (f,3)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (r,7) (v,2)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/v");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (f,3)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (r,7)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (f,3)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6)][w]
+
+unlink("/f");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6)][w]
+
+creat("/c/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (y,3)][w]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+link("/c/e", "/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:3][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (k,6)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (y,3)][w]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+link("/c/u", "/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:3][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (k,6) (w,2)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (y,3)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:3][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (k,6)][(.,1) (..,0) (s,5) (e,6) (u,2) (x,6) (y,3)][w]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/c/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (k,6)][(.,1) (..,0) (s,5) (u,2) (x,6) (y,3)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/y");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (g,7) (k,6)][(.,1) (..,0) (s,5) (u,2) (x,6)][w]
+
+*** writeFile failed: file is full ***
+unlink("/g");
+
+inode bitmap  11101110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (k,6)][(.,1) (..,0) (s,5) (u,2) (x,6)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/x");
+
+inode bitmap  11101110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (k,6)][(.,1) (..,0) (s,5) (u,2)][w]
+
+link("/n", "/z");
+
+inode bitmap  11101110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:2][f a:2 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (k,6) (z,4)][(.,1) (..,0) (s,5) (u,2)][w]
+
+unlink("/k");
+
+inode bitmap  11101100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:2][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (z,4)][(.,1) (..,0) (s,5) (u,2)][w]
+
+unlink("/z");
+
+inode bitmap  11101100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4)][(.,1) (..,0) (s,5) (u,2)][w]
+
+link("/c/u", "/c/o");
+
+inode bitmap  11101100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][][f a:-1 r:1][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4)][(.,1) (..,0) (s,5) (u,2) (o,2)][w]
+
+*** createFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+creat("/v");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3)][(.,1) (..,0) (s,5) (u,2) (o,2)][w]
+
+*** writeFile failed: file is full ***
+*** writeFile failed: file is full ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/c/u");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3)][(.,1) (..,0) (s,5) (o,2)][w]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/c/s", "/c/x");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:2][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3)][(.,1) (..,0) (s,5) (o,2) (x,5)][w]
+
+unlink("/c/s");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3)][(.,1) (..,0) (o,2) (x,5)][w]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+link("/n", "/c/d");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3)][(.,1) (..,0) (o,2) (x,5) (d,4)][w]
+
+creat("/k");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2][f a:2 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3) (k,6)][(.,1) (..,0) (o,2) (x,5) (d,4)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/d");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3) (k,6)][(.,1) (..,0) (o,2) (x,5)][w]
+
+creat("/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3) (k,6) (g,7)][(.,1) (..,0) (o,2) (x,5)][w]
+
+*** createFile failed: no inodes left ***
+link("/c/x", "/c/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3) (k,6) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5)][w]
+
+*** writeFile failed: no data blocks left ***
+link("/k", "/c/t");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (n,4) (v,3) (k,6) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5) (t,6)][w]
+
+unlink("/n");
+
+inode bitmap  11110111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][][f a:2 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3) (k,6) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5) (t,6)][w]
+
+*** createFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/c/t", "/c/e");
+
+inode bitmap  11110111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][][f a:2 r:2][f a:-1 r:3][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3) (k,6) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5) (t,6) (e,6)][w]
+
+*** createFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+unlink("/k");
+
+inode bitmap  11110111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][][f a:2 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5) (t,6) (e,6)][w]
+
+creat("/c/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3) (g,7)][(.,1) (..,0) (o,2) (x,5) (a,5) (t,6) (e,6) (c,4)][w]
+
+*** createFile failed: no inodes left ***
+unlink("/c/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3) (g,7)][(.,1) (..,0) (o,2) (x,5) (t,6) (e,6) (c,4)][w]
+
+unlink("/g");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3)][(.,1) (..,0) (o,2) (x,5) (t,6) (e,6) (c,4)][w]
+
+creat("/c/s");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1) (v,3)][(.,1) (..,0) (o,2) (x,5) (t,6) (e,6) (c,4) (s,7)][w]
+
+*** createFile failed: no inodes left ***
+unlink("/v");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (o,2) (x,5) (t,6) (e,6) (c,4) (s,7)][w]
+
+*** writeFile failed: no data blocks left ***
+unlink("/c/e");
+
+inode bitmap  11101111
+inodes       [d a:0 r:3][d a:1 r:2][f a:-1 r:1][][f a:-1 r:1][f a:2 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (c,1)][(.,1) (..,0) (o,2) (x,5) (t,6) (c,4) (s,7)][w]
+
+
+Summary of files, directories::
+
+  Files:       ['/c/o', '/c/x', '/c/t', '/c/c', '/c/s']
+  Directories: ['/', '/c']
+
+##### -d 3 -s 3
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/z");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (z,1)][][]
+
+unlink("/z");
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/s");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (s,1)][][]
+
+fd=open("/s", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:1 r:1][][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (s,1)][p][]
+
+unlink("/s");
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0)][][]
+
+creat("/x");
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   100
+data         [(.,0) (..,0) (x,1)][][]
+
+mkdir("/v");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (x,1) (v,2)][(.,2) (..,0)][]
+
+unlink("/x");
+
+inode bitmap  10100000
+inodes       [d a:0 r:3][][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2)][(.,2) (..,0)][]
+
+creat("/f");
+
+inode bitmap  11100000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1)][(.,2) (..,0)][]
+
+creat("/v/h");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:1][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1)][(.,2) (..,0) (h,3)][]
+
+link("/v/h", "/j");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:2][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3)][]
+
+link("/j", "/v/s");
+
+inode bitmap  11110000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:2][f a:-1 r:3][][][][]
+data bitmap   110
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3)][]
+
+mkdir("/v/d");
+
+inode bitmap  11111000
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][][][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3) (d,4)][(.,4) (..,2)]
+
+*** createFile failed: no data blocks left ***
+creat("/v/d/p");
+
+inode bitmap  11111100
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3) (d,4)][(.,4) (..,2) (p,5)]
+
+*** writeFile failed: no data blocks left ***
+creat("/v/d/k");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3) (d,4)][(.,4) (..,2) (p,5) (k,6)]
+
+*** writeFile failed: no data blocks left ***
+creat("/v/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7)][(.,4) (..,2) (p,5) (k,6)]
+
+*** createFile failed: no inodes left ***
+link("/f", "/v/d/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+link("/v/s", "/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+link("/v/d/h", "/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:3][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3) (b,1)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+unlink("/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+*** createFile failed: no inodes left ***
+link("/v/d/k", "/v/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/v/d/p", "/v/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+link("/v/b", "/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3) (q,7)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (p,5) (k,6) (h,1)]
+
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/v/d/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3) (q,7)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (k,6) (h,1)]
+
+unlink("/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3) (q,7)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (h,1)]
+
+link("/v/p", "/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (j,3) (e,3) (q,7) (k,6)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (h,1)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (e,3) (q,7) (k,6)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (h,1)]
+
+*** createFile failed: no inodes left ***
+link("/v/b", "/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (e,3) (q,7) (k,6) (h,7)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (a,5)][(.,4) (..,2) (h,1)]
+
+*** createFile failed: no inodes left ***
+unlink("/v/a");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (e,3) (q,7) (k,6) (h,7)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (h,1)]
+
+creat("/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (e,3) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (h,1)]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+link("/v/h", "/v/d/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (e,3) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (h,1) (j,3)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (h,1) (j,3)]
+
+unlink("/v/d/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6)][(.,4) (..,2) (j,3)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/v/b", "/v/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (g,7)][(.,4) (..,2) (j,3)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/k", "/v/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (b,7) (p,6) (g,7) (y,6)][(.,4) (..,2) (j,3)]
+
+unlink("/v/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (p,6) (g,7) (y,6)][(.,4) (..,2) (j,3)]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/v/d/j", "/v/n");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (q,7) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3)][(.,4) (..,2) (j,3)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+unlink("/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3)][(.,4) (..,2) (j,3)]
+
+link("/v/s", "/v/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (h,7) (c,5)][(.,2) (..,0) (h,3) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3) (j,3)][(.,4) (..,2) (j,3)]
+
+unlink("/v/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (h,7) (c,5)][(.,2) (..,0) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3) (j,3)][(.,4) (..,2) (j,3)]
+
+link("/f", "/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (h,7) (c,5)][(.,2) (..,0) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/h");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:3][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (p,6) (g,7) (y,6) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1)]
+
+unlink("/v/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (p,6) (g,7) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1)]
+
+unlink("/v/g");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (p,6) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1)]
+
+unlink("/v/p");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1)]
+
+link("/c", "/v/d/b");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (k,1) (b,5)]
+
+unlink("/v/d/k");
+
+inode bitmap  11111110
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (b,5)]
+
+creat("/v/d/u");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (b,5) (u,7)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+link("/f", "/v/d/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (b,5) (u,7) (p,1)]
+
+link("/v/d/b", "/d");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5) (d,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (b,5) (u,7) (p,1)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+link("/v/d/j", "/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5) (d,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (j,3) (b,5) (u,7) (p,1) (k,3)]
+
+unlink("/v/d/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,1) (k,6) (c,5) (d,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,3)]
+
+unlink("/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:1]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (d,5)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,3)]
+
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/v/d/u", "/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (d,5) (f,7)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,3)]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+link("/v/d/k", "/v/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:2]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (d,5) (f,7)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,3)]
+
+link("/f", "/v/t");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (d,5) (f,7)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,3)]
+
+unlink("/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:3][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (d,5) (f,7)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1)]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+unlink("/d");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (f,7)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/v/j", "/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:2][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (c,5) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1)]
+
+unlink("/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1)]
+
+link("/v/d/u", "/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,7)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+link("/v/t", "/v/d/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (b,5) (u,7) (p,1) (k,7) (g,7)]
+
+*** createFile failed: no inodes left ***
+unlink("/v/d/b");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][][f a:-1 r:1][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7)][(.,4) (..,2) (u,7) (p,1) (k,7) (g,7)]
+
+creat("/v/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7) (e,5)][(.,4) (..,2) (u,7) (p,1) (k,7) (g,7)]
+
+*** createLink failed: not a unique name ***
+link("/k", "/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7) (e,5)][(.,4) (..,2) (u,7) (p,1) (k,7) (g,7)]
+
+unlink("/v/d/k");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7)]
+
+link("/v/d/p", "/v/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (n,3) (j,3) (w,3) (t,7) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (g,7)]
+
+unlink("/v/n");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (j,3) (w,3) (t,7) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (g,7)]
+
+*** writeFile failed: no data blocks left ***
+link("/v/d/u", "/v/d/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (j,3) (w,3) (t,7) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7)]
+
+unlink("/v/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (j,3) (w,3) (t,7) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+link("/v/d/u", "/v/d/s");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:6]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (j,3) (w,3) (t,7) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7) (s,7)]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+unlink("/v/t");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (j,3) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7) (s,7)]
+
+unlink("/v/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7) (s,7)]
+
+link("/v/d/g", "/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:6]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6) (o,7)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (g,7) (j,7) (s,7)]
+
+unlink("/v/d/g");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6) (o,7)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (j,7) (s,7)]
+
+*** createFile failed: not a unique name ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+unlink("/v/d/s");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6) (o,7)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+link("/j", "/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (y,6) (o,7) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/y");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (o,7) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+link("/v/d/p", "/v/r");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (o,7) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+unlink("/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (k,6) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+unlink("/k");
+
+inode bitmap  11111101
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+creat("/v/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+link("/v/s", "/v/f");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:2][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (p,1) (j,7)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/v/d/p");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/v/s", "/v/c");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:6][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: not a unique name ***
+link("/v/s", "/v/d/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:7][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (w,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7) (q,3)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+unlink("/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:6][d a:2 r:2][f a:-1 r:1][f a:-1 r:1][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7) (q,3)]
+
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+link("/v/j", "/v/d/e");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:6][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (e,5) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6)]
+
+*** createFile failed: no inodes left ***
+unlink("/v/e");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:6][d a:2 r:2][][f a:-1 r:2][f a:-1 r:3]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6)]
+
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/v/d/j", "/v/d/k");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:6][d a:2 r:2][][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (r,1) (j,6) (f,3) (c,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6) (k,7)]
+
+*** writeFile failed: no data blocks left ***
+unlink("/v/c");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][][f a:-1 r:2][f a:-1 r:4]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6) (k,7)]
+
+*** createLink failed: not a unique name ***
+link("/v/d/j", "/v/d/w");
+
+inode bitmap  11111011
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6) (k,7) (w,7)]
+
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+creat("/v/d/o");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:5][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (w,3) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6) (k,7) (w,7) (o,5)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/v/w");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:4][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (q,3) (e,6) (k,7) (w,7) (o,5)]
+
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+unlink("/v/d/q");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (r,1) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (e,6) (k,7) (w,7) (o,5)]
+
+*** createLink failed: not a unique name ***
+unlink("/v/r");
+
+inode bitmap  10111111
+inodes       [d a:0 r:3][][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (e,6) (k,7) (w,7) (o,5)]
+
+*** writeFile failed: no data blocks left ***
+creat("/v/d/z");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:5]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (j,6) (f,3)][(.,4) (..,2) (u,7) (j,7) (e,6) (k,7) (w,7) (o,5) (z,1)]
+
+*** createLink failed: not a unique name ***
+*** createFile failed: no inodes left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+link("/v/d/k", "/v/a");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:6]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3)][(.,2) (..,0) (s,3) (d,4) (j,6) (f,3) (a,7)][(.,4) (..,2) (u,7) (j,7) (e,6) (k,7) (w,7) (o,5) (z,1)]
+
+*** writeFile failed: no data blocks left ***
+*** createFile failed: no inodes left ***
+*** writeFile failed: no data blocks left ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createLink failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+*** createFile failed: not a unique name ***
+*** writeFile failed: no data blocks left ***
+link("/f", "/b");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:7]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (b,7)][(.,2) (..,0) (s,3) (d,4) (j,6) (f,3) (a,7)][(.,4) (..,2) (u,7) (j,7) (e,6) (k,7) (w,7) (o,5) (z,1)]
+
+*** createFile failed: not a unique name ***
+*** createFile failed: no inodes left ***
+unlink("/v/d/j");
+
+inode bitmap  11111111
+inodes       [d a:0 r:3][f a:-1 r:1][d a:1 r:3][f a:-1 r:3][d a:2 r:2][f a:-1 r:1][f a:-1 r:2][f a:-1 r:6]
+data bitmap   111
+data         [(.,0) (..,0) (v,2) (f,7) (j,3) (b,7)][(.,2) (..,0) (s,3) (d,4) (j,6) (f,3) (a,7)][(.,4) (..,2) (u,7) (e,6) (k,7) (w,7) (o,5) (z,1)]
+
+
+Summary of files, directories::
+
+  Files:       ['/v/s', '/v/d/u', '/f', '/j', '/v/j', '/v/f', '/v/d/e', '/v/d/k', '/v/d/w', '/v/d/o', '/v/d/z', '/v/a', '/b']
+  Directories: ['/', '/v', '/v/d']
+

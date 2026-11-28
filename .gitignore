@@ -30,3 +30,9 @@ chapter29-lock-based-data-structures/btree
 chapter5-process-api/q2-output.txt
 
 *.o
+
+# chapter 39 binaries
+chapter39-files-directories/solutions/mystat
+chapter39-files-directories/solutions/myls
+chapter39-files-directories/solutions/mytail
+chapter39-files-directories/solutions/myfind

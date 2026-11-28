@@ -1,0 +1,23 @@
+$ ./myls              (in the test tree)
+README
+docs
+empty
+fifo
+src
+
+$ ./myls -l -a        (in the test tree)
+total 4
+drwxr-xr-x 5 alexshao alexshao 160 Nov 28 01:05 .
+drwx------ 4 alexshao alexshao 140 Nov 28 01:05 ..
+-rw-r--r-- 1 alexshao alexshao   0 Nov 28 01:05 .hidden
+-rw-r--r-- 1 alexshao alexshao   6 Nov 28 01:05 README
+drwxr-xr-x 2 alexshao alexshao 100 Nov 28 01:05 docs
+drwxr-xr-x 2 alexshao alexshao  40 Nov 28 01:05 empty
+prw-r--r-- 1 alexshao alexshao   0 Nov 28 01:05 fifo
+drwxr-xr-x 3 alexshao alexshao  80 Nov 28 01:05 src
+
+$ ./myls -l src/lib   (in the test tree)
+total 8
+-rw-r--r-- 1 alexshao alexshao 11 Nov 28 01:05 f.c
+-rw-r--r-- 1 alexshao alexshao 13 Nov 28 01:05 f.h
+lrwxrwxrwx 1 alexshao alexshao  2 Nov 28 01:05 up -> ..
